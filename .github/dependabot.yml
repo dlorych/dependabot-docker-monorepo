@@ -1,5 +1,17 @@
 version: 2
 
+# ---------------------------------------------------------------------------
+# Private registry credentials.
+# Secrets must be added under:
+#   GitHub → Settings → Secrets and variables → Dependabot
+# ---------------------------------------------------------------------------
+registries:
+  dhi-registry:
+    type: docker-registry
+    url: dhi.io
+    username: ${{secrets.DHI_REGISTRY_USERNAME}}
+    password: ${{secrets.DHI_REGISTRY_PASSWORD}}
+
 updates:
   # -------------------------------------------------------------------------
   # Docker — all service Dockerfiles in a single update block.
@@ -12,6 +24,8 @@ updates:
   - package-ecosystem: "docker"
     directories:
       - "/services/*"
+    registries:
+      - dhi-registry
     schedule:
       interval: "weekly"
       day: "monday"
