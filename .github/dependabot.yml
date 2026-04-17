@@ -1,0 +1,29 @@
+version: 2
+
+updates:
+  # -------------------------------------------------------------------------
+  # Docker — all service Dockerfiles in a single update block.
+  #
+  # `directories` (plural) applies this block to every listed path.
+  # `groups` collapses all matching updates across those directories into
+  # a single PR instead of one PR per file — this is the key to cross-
+  # directory grouping.
+  # -------------------------------------------------------------------------
+  - package-ecosystem: "docker"
+    directories:
+      - "/services/*"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "Europe/Warsaw"
+    # Combine every dhi.io/alpine-base bump (tag + digest) across all three
+    # services into one PR. Without this group, Dependabot would open a
+    # separate PR for each Dockerfile.
+    groups:
+      dhi-alpine-base:
+        # Match both the dev and runtime variants so tag *and* digest updates
+        # for dhi.io/alpine-base are bundled together.
+        patterns:
+          - "dhi.io/*"
+        group-by: dependency-name
