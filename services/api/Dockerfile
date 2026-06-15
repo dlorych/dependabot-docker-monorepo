@@ -6,7 +6,7 @@
 #   docker buildx imagetools inspect dhi.io/alpine-base:3.23-dev \
 #     --format '{{json .Manifest}}' | jq -r '.digest'
 # ---------------------------------------------------------------------------
-FROM dhi.io/alpine-base:3.23-dev@sha256:e35752a81a73f4fd664b7217969635e53afb263da7dad4252a37cf220a4b10c4 AS build
+FROM dhi.io/alpine-base:3.24-dev@sha256:954a01eddda3aefb289de167b406d5542b8da4b9ae2d7216d67ab68486480284 AS build
 
 RUN apk add --no-cache go=1.23* git
 
@@ -21,7 +21,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -o /out/api ./cmd/api
 # ---------------------------------------------------------------------------
 # Runtime stage — minimal image, no apk, runs as nonroot (UID 65532)
 # ---------------------------------------------------------------------------
-FROM dhi.io/alpine-base:3.23@sha256:e20d44909ce0684a7b064bf4038dcd83f6dd27c27de7668e144f0ecd17e3e6a5
+FROM dhi.io/alpine-base:3.24@sha256:e6195005f66e675a2f532d7041acb85991b485aebced08a9268661957574bc68
 
 COPY --from=build /out/api /usr/local/bin/api
 
